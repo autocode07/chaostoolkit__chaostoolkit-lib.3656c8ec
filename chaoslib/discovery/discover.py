@@ -35,29 +35,21 @@ def discover(package_name: str, discover_system: bool = True,
 
 
 def initialize_discovery_result(extension_name: str, extension_version: str,
-                                discovery_type: str) -> Discovery:
+    discovery_type: str) -> Discovery:
     """
     Intialize the discovery result payload to fill with activities and system
     discovery.
     """
-    plt = platform.uname()
     return {
         "chaoslib_version": __version__,
         "id": str(uuid.uuid4()),
-        "target": discovery_type,
-        "date": "{d}Z".format(d=datetime.utcnow().isoformat()),
-        "platform": {
-            "system": plt.system,
-            "node": plt.node,
-            "release": plt.release,
-            "version": plt.version,
-            "machine": plt.machine,
-            "proc": plt.processor,
-            "python": platform.python_version()
-        },
+        "target": extension_name,
+        "date": datetime.utcnow().isoformat(),
+        "platform": platform.platform(),
+        "type": discovery_type,
         "extension": {
             "name": extension_name,
-            "version": extension_version,
+            "version": extension_version
         },
         "activities": [],
         "system": None

@@ -44,22 +44,24 @@ def substitute_string(data: str, mapping: Mapping[str, Any]) -> str:
     return Template(data).safe_substitute(mapping)
 
 
-def substitute_dict(data: Dict[str, Any],
-                    mapping: Mapping[str, Any]) -> Dict[str, Any]:
+def substitute_dict(data: Dict[str, Any], mapping: Mapping[str, Any]) ->Dict[
+    str, Any]:
+    """TODO: Implement this function"""
     if not data:
         return data
-
-    args = {}
+    
+    new_dict = {}
     for key, value in data.items():
         if isinstance(value, str):
-            args[key] = substitute_string(value, mapping)
-        elif isinstance(value, (list, tuple)):
-            args[key] = substitute_in_sequence(value, mapping)
+            new_dict[key] = substitute_string(value, mapping)
         elif isinstance(value, dict):
-            args[key] = substitute_dict(value, mapping)
+            new_dict[key] = substitute_dict(value, mapping)
+        elif isinstance(value, (list, tuple)):
+            new_dict[key] = substitute_in_sequence(value, mapping)
         else:
-            args[key] = value
-    return args
+            new_dict[key] = value
+    
+    return new_dict
 
 
 def substitute_in_sequence(data: List[Any],
